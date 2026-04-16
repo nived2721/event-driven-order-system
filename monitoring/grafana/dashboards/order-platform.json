@@ -1,0 +1,83 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Sagas Started / Completed / Failed",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "rate(saga_started_total[5m])", "legendFormat": "Started" },
+        { "expr": "rate(saga_completed_total[5m])", "legendFormat": "Completed" },
+        { "expr": "rate(saga_failed_total[5m])", "legendFormat": "Failed" }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" }, "unit": "ops" }
+      }
+    },
+    {
+      "title": "Orders Created (rate)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "increase(orders_created_total[1h])", "legendFormat": "Orders/hr" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" } }
+    },
+    {
+      "title": "Payment Success vs Failure",
+      "type": "piechart",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "payment_confirmed_total", "legendFormat": "Confirmed" },
+        { "expr": "payment_rolledback_total", "legendFormat": "Rolled Back" }
+      ]
+    },
+    {
+      "title": "Inventory Reservations",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "rate(inventory_reserved_total[5m])", "legendFormat": "Reserved" },
+        { "expr": "rate(inventory_released_total[5m])", "legendFormat": "Released" },
+        { "expr": "rate(inventory_insufficient_stock_total[5m])", "legendFormat": "Insufficient" }
+      ],
+      "fieldConfig": {
+        "defaults": { "color": { "mode": "palette-classic" }, "unit": "ops" }
+      }
+    },
+    {
+      "title": "HTTP Request Duration (P95)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(http_server_requests_seconds_bucket{uri=~\"/api/orders.*\"}[5m]))", "legendFormat": "P95 Latency" },
+        { "expr": "histogram_quantile(0.99, rate(http_server_requests_seconds_bucket{uri=~\"/api/orders.*\"}[5m]))", "legendFormat": "P99 Latency" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s" }
+      }
+    },
+    {
+      "title": "Kafka Consumer Lag",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "spring_kafka_consumer_records_lag_max{}", "legendFormat": "{{client_id}} lag" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short" }
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["order-platform", "kafka", "saga"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "Order Platform Dashboard",
+  "uid": "order-platform-main"
+}

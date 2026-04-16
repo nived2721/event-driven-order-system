@@ -1,0 +1,19 @@
+{
+  "namespace": "com.orderplatform.common.avro",
+  "type": "record",
+  "name": "SagaReplyEvent",
+  "doc": "Reply from saga participants back to the orchestrator",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "sagaId", "type": "string" },
+    { "name": "orderId", "type": "string" },
+    { "name": "participantType", "type": { "type": "enum", "name": "ParticipantType", "symbols": [
+      "PAYMENT", "INVENTORY"
+    ] } },
+    { "name": "status", "type": { "type": "enum", "name": "SagaStepStatus", "symbols": [
+      "SUCCESS", "FAILURE", "COMPENSATED"
+    ] } },
+    { "name": "failureReason", "type": ["null", "string"], "default": null },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" }
+  ]
+}

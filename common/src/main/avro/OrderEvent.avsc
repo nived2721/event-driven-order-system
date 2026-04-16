@@ -1,0 +1,25 @@
+{
+  "namespace": "com.orderplatform.common.avro",
+  "type": "record",
+  "name": "OrderEvent",
+  "doc": "Event representing an order state change in the saga",
+  "fields": [
+    { "name": "eventId", "type": "string", "doc": "Unique event identifier" },
+    { "name": "orderId", "type": "string", "doc": "Order identifier" },
+    { "name": "sagaId", "type": "string", "doc": "Saga correlation identifier" },
+    { "name": "eventType", "type": { "type": "enum", "name": "OrderEventType", "symbols": [
+      "ORDER_CREATED", "ORDER_COMPLETED", "ORDER_FAILED", "ORDER_CANCELLED"
+    ] } },
+    { "name": "customerId", "type": "string" },
+    { "name": "totalAmount", "type": "double" },
+    { "name": "idempotencyKey", "type": "string", "doc": "Client-provided idempotency key" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" },
+    { "name": "items", "type": { "type": "array", "items": {
+      "type": "record", "name": "OrderItemRecord", "fields": [
+        { "name": "productId", "type": "string" },
+        { "name": "quantity", "type": "int" },
+        { "name": "price", "type": "double" }
+      ]
+    } } }
+  ]
+}
